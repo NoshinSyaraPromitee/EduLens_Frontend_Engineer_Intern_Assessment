@@ -1,18 +1,19 @@
 import { useState, type FormEvent } from 'react'
-import { HOUR_OPTIONS, scenarios } from '../data.ts'
+import { HOUR_OPTIONS } from '../data.ts'
 import { matchScenario } from '../planner.ts'
 import type { Scenario } from '../types.ts'
+import OptionRadio from './OptionRadio.tsx'
 
 type Props = {
+  scenarios: Scenario[]
   weeklyHours: number
   isUpdating: boolean
   onUpdate: (scenario: Scenario | undefined, hours: number) => void
 }
 
-const optionClass =
-  'cursor-pointer rounded-lg border border-line px-3 py-2.5 text-sm font-semibold hover:border-route has-checked:border-route has-checked:bg-route-soft has-checked:text-route has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-route'
+const listTopics = new Intl.ListFormat('en', { type: 'disjunction' })
 
-export default function UpdateForm({ weeklyHours, isUpdating, onUpdate }: Props) {
+export default function UpdateForm({ scenarios, weeklyHours, isUpdating, onUpdate }: Props) {
   const [scenarioId, setScenarioId] = useState('')
   const [note, setNote] = useState('')
   const [hours, setHours] = useState(weeklyHours)
@@ -26,7 +27,8 @@ export default function UpdateForm({ weeklyHours, isUpdating, onUpdate }: Props)
       : scenarios.find(({ id }) => id === scenarioId)
 
     if (trimmedNote && !scenario) {
-      setError('We could not read that note yet. Try mentioning robotics, exams or a rejection.')
+      const topics = listTopics.format(scenarios.map(({ topic }) => topic))
+      setError(`We could not read that note yet. Try mentioning ${topics}.`)
       return
     }
     if (!scenario && hours === weeklyHours) {
@@ -45,20 +47,18 @@ export default function UpdateForm({ weeklyHours, isUpdating, onUpdate }: Props)
       <fieldset disabled={isUpdating} className="mt-4 space-y-5 disabled:opacity-60">
         <div role="radiogroup" aria-label="Common changes" className="grid gap-2">
           {scenarios.map(({ id, label }) => (
-            <label key={id} className={optionClass}>
-              <input
-                type="radio"
-                name="scenario"
-                className="sr-only"
-                checked={scenarioId === id}
-                onChange={() => {
-                  setScenarioId(id)
-                  setNote('')
-                  setError('')
-                }}
-              />
+            <OptionRadio
+              key={id}
+              name="scenario"
+              checked={scenarioId === id}
+              onSelect={() => {
+                setScenarioId(id)
+                setNote('')
+                setError('')
+              }}
+            >
               {label}
-            </label>
+            </OptionRadio>
           ))}
         </div>
 
@@ -68,7 +68,7 @@ export default function UpdateForm({ weeklyHours, isUpdating, onUpdate }: Props)
             type="text"
             maxLength={120}
             value={note}
-            placeholder="I have finals next month"
+            placeholder={`Something about ${scenarios[0].topic}`}
             aria-describedby={error ? 'update-error' : undefined}
             onChange={(event) => {
               setNote(event.target.value)
@@ -85,19 +85,17 @@ export default function UpdateForm({ weeklyHours, isUpdating, onUpdate }: Props)
           </p>
           <div className="mt-2 grid grid-cols-4 gap-2 text-center">
             {HOUR_OPTIONS.map((option) => (
-              <label key={option} className={optionClass}>
-                <input
-                  type="radio"
-                  name="hours"
-                  className="sr-only"
-                  checked={hours === option}
-                  onChange={() => {
-                    setHours(option)
-                    setError('')
-                  }}
-                />
+              <OptionRadio
+                key={option}
+                name="hours"
+                checked={hours === option}
+                onSelect={() => {
+                  setHours(option)
+                  setError('')
+                }}
+              >
                 {option}
-              </label>
+              </OptionRadio>
             ))}
           </div>
         </div>
