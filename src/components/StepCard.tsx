@@ -12,7 +12,7 @@ type Props = {
 
 const badges: Record<Exclude<Change['kind'], 'start'>, { text: string; className: string }> = {
   replaced: { text: 'New step', className: 'bg-detour-soft text-detour' },
-  retimed: { text: 'New timing', className: 'bg-route-soft text-route' },
+  retimed: { text: 'New time', className: 'bg-route-soft text-route' },
   kept: { text: 'Same as before', className: 'bg-land text-muted' },
 }
 
@@ -40,12 +40,12 @@ export default function StepCard({ item, position, weeklyHours, isPinned, disabl
         <button
           type="button"
           aria-pressed={isPinned}
-          aria-label={`Pin ${step.title}`}
+          aria-label={`Keep ${step.title}`}
           disabled={disabled}
           onClick={onTogglePin}
           className="min-h-10 shrink-0 cursor-pointer rounded-lg border border-line px-3 text-sm font-semibold hover:border-route aria-pressed:border-route aria-pressed:bg-route aria-pressed:text-white disabled:cursor-wait"
         >
-          {isPinned ? 'Pinned' : 'Pin'}
+          {isPinned ? 'Keeping' : 'Keep'}
         </button>
       </div>
       <p className="mt-1 text-muted">{step.detail}</p>

@@ -52,8 +52,8 @@ export default function App() {
       weeklyHours: hours,
       pinnedIds,
       summary:
-        `Updated for ${causes.join(' and ')}: ${changed} of ${items.length} steps changed.` +
-        (skipped && ` No room for ${skipped}. Unpin a step and update again to add more.`),
+        `New plan for ${causes.join(' and ')}. ${changed} of ${items.length} steps changed.` +
+        (skipped && ` No space for ${skipped}. Stop keeping a step, then try again.`),
     })
     setIsUpdating(false)
     // On a phone the plan sits below the form, so bring it into view.
@@ -116,7 +116,7 @@ export default function App() {
           )}
         </div>
         <p role="status" className="mt-1 mb-7 text-muted">
-          {isUpdating ? 'Finding a better route...' : summary}
+          {isUpdating ? 'Making your new plan...' : summary}
         </p>
         <ol className={`transition-opacity ${isUpdating ? 'opacity-40' : ''}`}>
           {plan.map((item, index) => (

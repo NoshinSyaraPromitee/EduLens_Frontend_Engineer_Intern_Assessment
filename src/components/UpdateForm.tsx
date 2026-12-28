@@ -28,11 +28,11 @@ export default function UpdateForm({ scenarios, weeklyHours, isUpdating, onUpdat
 
     if (trimmedNote && !scenario) {
       const topics = listTopics.format(scenarios.map(({ topic }) => topic))
-      setError(`We could not read that note yet. Try mentioning ${topics}.`)
+      setError(`We did not understand your note. Try writing about ${topics}.`)
       return
     }
     if (!scenario && hours === weeklyHours) {
-      setError('Pick a change, write a note or choose different study hours first.')
+      setError('Please pick a change, write a note or change your study hours.')
       return
     }
     setError('')
@@ -101,7 +101,7 @@ export default function UpdateForm({ scenarios, weeklyHours, isUpdating, onUpdat
         </div>
 
         <button className="w-full cursor-pointer rounded-lg bg-route px-4 py-3 font-semibold text-white hover:brightness-90 disabled:cursor-wait">
-          {isUpdating ? 'Updating your plan...' : 'Update my plan'}
+          {isUpdating ? 'Changing your plan...' : 'Change my plan'}
         </button>
       </fieldset>
       <p id="update-error" role="alert" className="mt-3 text-sm font-semibold text-detour empty:hidden">

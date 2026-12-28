@@ -1,6 +1,6 @@
 import type { Progress, Student } from './types.ts'
 
-const STORAGE_KEY = 'edulens-progress-v1'
+const STORAGE_KEY = 'edulens-progress-v2'
 
 type ProgressById = Record<string, Progress | undefined>
 
@@ -9,7 +9,7 @@ export const startingProgress = (student: Student): Progress => ({
   interests: student.interests,
   weeklyHours: student.weeklyHours,
   pinnedIds: [],
-  summary: 'Pin a step to keep it when your plan changes.',
+  summary: '',
 })
 
 // shortcut: trusts the saved shape, bump the version in STORAGE_KEY when Progress changes
