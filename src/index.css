@@ -1,0 +1,21 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --color-land: #e9efec;
+  --color-ink: #17262b;
+  --color-muted: #52646a;
+  --color-line: #cbd6d2;
+  --color-route: #1d5fd1;
+  --color-route-soft: #e6eefc;
+  --color-detour: #9a4a00;
+  --color-detour-soft: #fdeed9;
+}
+
+body {
+  @apply bg-land font-sans text-ink;
+}
+
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-route;
+}
