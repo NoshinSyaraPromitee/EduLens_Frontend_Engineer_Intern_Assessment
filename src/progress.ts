@@ -1,6 +1,6 @@
 import type { Progress, Student } from './types.ts'
 
-const STORAGE_KEY = 'edulens-progress-v2'
+const STORAGE_KEY = 'edulens-progress-v3'
 
 type ProgressById = Record<string, Progress | undefined>
 
