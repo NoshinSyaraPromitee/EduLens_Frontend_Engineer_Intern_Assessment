@@ -26,7 +26,7 @@ export function updatePlan({ plan, pinnedIds, scenario, oldHours, newHours }: Up
       const reason = `With ${newHours} hours a week, this takes ${formatWeeks(weeks)}, not ${formatWeeks(previousWeeks)}.`
       return { step, change: { kind: 'retimed', previousWeeks, reason } }
     }
-    const reason = isPinned(step) ? 'You chose to keep this step.' : 'This step is still good for you.'
+    const reason = isPinned(step) ? '' : 'This step is still good for you.'
     return { step, change: { kind: 'kept', reason } }
   })
 

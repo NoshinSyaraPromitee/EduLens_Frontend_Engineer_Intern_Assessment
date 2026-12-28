@@ -38,7 +38,6 @@ export default function App() {
       oldHours: weeklyHours,
       newHours: hours,
     })
-    const changed = items.filter(({ change }) => change.kind !== 'kept').length
     const causes = [
       ...(scenario ? [`"${scenario.label}"`] : []),
       ...(hours !== weeklyHours ? [`${hours} study hours a week`] : []),
@@ -52,7 +51,7 @@ export default function App() {
       weeklyHours: hours,
       pinnedIds,
       summary:
-        `New plan for ${causes.join(' and ')}. ${changed} of ${items.length} steps changed.` +
+        `New plan for ${causes.join(' and ')}.` +
         (skipped && ` No space for ${skipped}. Stop keeping a step, then try again.`),
     })
     setIsUpdating(false)
