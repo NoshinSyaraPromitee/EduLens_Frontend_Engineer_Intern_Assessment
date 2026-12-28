@@ -14,6 +14,7 @@ export type Suggestion = {
 export type Scenario = {
   id: string
   label: string
+  topic: string
   keywords: RegExp
   newInterest?: string
   suggestions: Suggestion[]
@@ -31,9 +32,21 @@ export type PlanItem = {
 }
 
 export type Student = {
+  id: string
   name: string
   summary: string
   goal: string
   skills: string[]
   interests: string[]
+  weeklyHours: number
+  steps: Step[]
+  scenarios: Scenario[]
+}
+
+export type Progress = {
+  plan: PlanItem[]
+  interests: string[]
+  weeklyHours: number
+  pinnedIds: string[]
+  summary: string
 }
