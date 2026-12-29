@@ -40,12 +40,12 @@ export default function StepCard({ item, position, weeklyHours, isPinned, disabl
         <button
           type="button"
           aria-pressed={isPinned}
-          aria-label={`Keep ${step.title}`}
           disabled={disabled}
           onClick={onTogglePin}
           className="min-h-10 shrink-0 cursor-pointer rounded-lg border border-line px-3 text-sm font-semibold hover:border-route aria-pressed:border-route aria-pressed:bg-route aria-pressed:text-white disabled:cursor-wait"
         >
           {isPinned ? 'Keeping' : 'Keep'}
+          <span className="sr-only"> {step.title}</span>
         </button>
       </div>
       <p className="mt-1 text-muted">{step.detail}</p>

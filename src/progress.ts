@@ -15,7 +15,7 @@ export const startingProgress = (student: Student): Progress => ({
 // shortcut: trusts the saved shape, bump the version in STORAGE_KEY when Progress changes
 export function loadProgress(): ProgressById {
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}')
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}') ?? {}
   } catch {
     return {}
   }
