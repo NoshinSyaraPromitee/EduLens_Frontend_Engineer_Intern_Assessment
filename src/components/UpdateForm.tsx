@@ -1,4 +1,4 @@
-import { Fragment, useState, type FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
 import { HOUR_OPTIONS, MAX_HOURS } from '../data.ts'
 import { matchScenario } from '../planner.ts'
 import type { Scenario } from '../types.ts'
@@ -51,31 +51,27 @@ export default function UpdateForm({ scenarios, weeklyHours, isUpdating, onUpdat
     <form onSubmit={handleSubmit} className="rounded-2xl bg-white p-5 sm:p-6">
       <h2 className="text-xl font-bold">What changed?</h2>
       <fieldset disabled={isUpdating} className="mt-4 space-y-5 disabled:opacity-60">
-        <div role="radiogroup" aria-label="Common changes" className="grid gap-1">
-          {scenarios.map(({ id, label }, index) => (
-            <Fragment key={id}>
-              {index > 0 && (
-                <span aria-hidden="true" className="text-center text-sm text-muted">
-                  or
-                </span>
-              )}
-              <OptionRadio
-                name="scenario"
-                checked={scenarioId === id}
-                onSelect={() => {
-                  setScenarioId(id)
-                  setNote('')
-                  setError('')
-                }}
-              >
-                {label}
-              </OptionRadio>
-            </Fragment>
+        <div role="radiogroup" aria-label="Common changes" className="grid gap-2">
+          {scenarios.map(({ id, label }) => (
+            <OptionRadio
+              key={id}
+              name="scenario"
+              checked={scenarioId === id}
+              onSelect={() => {
+                setScenarioId(id)
+                setNote('')
+                setError('')
+              }}
+            >
+              {label}
+            </OptionRadio>
           ))}
         </div>
 
+        <p className="text-center text-sm text-muted">Or</p>
+
         <label className="block text-sm font-semibold">
-          Or write a short note
+          Write a short note
           <input
             type="text"
             maxLength={120}
