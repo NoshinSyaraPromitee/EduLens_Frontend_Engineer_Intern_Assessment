@@ -3,6 +3,7 @@ export type Step = {
   title: string
   detail: string
   hours: number
+  tip?: string
 }
 
 export type Suggestion = {

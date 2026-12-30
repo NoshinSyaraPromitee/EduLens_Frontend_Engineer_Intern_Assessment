@@ -2,6 +2,8 @@
 
 A student tells the page what changed in their life. The page shows which of their next 3 steps changed, and why.
 
+Live page: https://edulensfrontendengineerinternassess.vercel.app/
+
 ## Run it
 
 Needs Node 22.18 or newer.
@@ -15,6 +17,7 @@ Run the tests with `npm test`.
 
 - `src/data.ts`: two mock students with their steps and life changes
 - `src/planner.ts`: works out the new plan and the reason for each change
+- `src/spelling.ts`: fixes small spelling mistakes in notes
 - `src/progress.ts`: saves each student's plan in the browser
 - `src/components`: profile, update form and step card
 

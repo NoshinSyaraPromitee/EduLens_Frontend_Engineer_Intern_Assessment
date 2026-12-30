@@ -41,12 +41,13 @@ const noshin: Student = {
       suggestions: [
         {
           slot: 1,
-          reason: 'You love robotics now, and this project still uses React.',
+          reason: 'You love robotics now.',
           step: {
             id: 'robot-dashboard',
             title: 'Make a robot info page',
             detail: 'Show the battery and speed of a pretend robot.',
             hours: 20,
+            tip: "'Your robot project' still uses React.",
           },
         },
       ],

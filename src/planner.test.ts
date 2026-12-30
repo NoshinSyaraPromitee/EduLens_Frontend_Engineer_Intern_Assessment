@@ -5,7 +5,7 @@ import { matchScenario, updatePlan } from './planner.ts'
 import { startingProgress } from './progress.ts'
 import type { PlanItem } from './types.ts'
 
-const [noshin] = students
+const [noshin, mahriz] = students
 const [robotics, exams, rejection] = noshin.scenarios
 const { plan } = startingProgress(noshin)
 const base = { plan, pinnedIds: [], oldHours: 12, newHours: 12 }
@@ -50,4 +50,19 @@ test('notes match whole words', () => {
   assert.equal(matchScenario('My EXAMS are close', noshin.scenarios), exams)
   assert.equal(matchScenario('I got rejected', noshin.scenarios), rejection)
   assert.equal(matchScenario('for example, nothing', noshin.scenarios), undefined)
+})
+
+test('notes can have small spelling mistakes', () => {
+  const read = (note: string, { scenarios } = noshin) => matchScenario(note, scenarios)?.id
+  assert.equal(read('I like robtics'), 'robotics')
+  assert.equal(read('my exmas are soon'), 'exams')
+  assert.equal(read('I got regected'), 'rejection')
+  assert.equal(read('i love codding', mahriz), 'programming')
+  assert.equal(read('low marsk', mahriz), 'mock-test')
+})
+
+test('real words are not mistaken for spelling mistakes', () => {
+  assert.equal(matchScenario('I got selected', noshin.scenarios), undefined)
+  assert.equal(matchScenario('I am not coping', mahriz.scenarios), undefined)
+  assert.equal(matchScenario('I am nearly done', mahriz.scenarios), undefined)
 })

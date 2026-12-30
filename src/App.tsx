@@ -15,6 +15,7 @@ export default function App() {
   const [progressById, setProgressById] = useState(loadProgress)
   const [resetCount, setResetCount] = useState(0)
   const [isUpdating, setIsUpdating] = useState(false)
+  const [tip, setTip] = useState('')
   const planHeading = useRef<HTMLHeadingElement>(null)
 
   const savedProgress = progressById[student.id]
@@ -29,6 +30,7 @@ export default function App() {
 
   async function handleUpdate(scenario: Scenario | undefined, hours: number) {
     setIsUpdating(true)
+    setTip('')
     await new Promise((resolve) => setTimeout(resolve, FAKE_DELAY_MS))
 
     const { items, leftOut } = updatePlan({
@@ -54,6 +56,7 @@ export default function App() {
         `New plan for ${causes.join(' and ')}.` +
         (skipped && ` No space for ${skipped}. Stop keeping a step, then try again.`),
     })
+    setTip(items.find(({ step, change }) => change.kind === 'replaced' && step.tip)?.step.tip ?? '')
     setIsUpdating(false)
     // On a phone the plan sits below the form, so bring it into view.
     planHeading.current?.focus()
@@ -67,6 +70,7 @@ export default function App() {
   function startOver() {
     setProgress(undefined)
     setResetCount(resetCount + 1)
+    setTip('')
     planHeading.current?.focus()
   }
 
@@ -81,7 +85,10 @@ export default function App() {
                 key={option.id}
                 name="student"
                 checked={option.id === student.id}
-                onSelect={() => setStudent(option)}
+                onSelect={() => {
+                  setStudent(option)
+                  setTip('')
+                }}
               >
                 {option.name}
               </OptionRadio>
@@ -138,6 +145,12 @@ export default function App() {
           ))}
         </ol>
       </section>
+
+      <div role="status" className="pointer-events-none fixed inset-x-4 bottom-6 text-center">
+        {tip && (
+          <p className="inline-block animate-tip rounded-lg bg-ink px-4 py-3 text-sm font-semibold text-white">{tip}</p>
+        )}
+      </div>
     </main>
   )
 }

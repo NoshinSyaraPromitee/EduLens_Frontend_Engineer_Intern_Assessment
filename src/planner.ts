@@ -1,3 +1,4 @@
+import { fixSpelling } from './spelling.ts'
 import type { PlanItem, Scenario, Step } from './types.ts'
 
 export const weeksFor = (step: Step, weeklyHours: number) => Math.ceil(step.hours / weeklyHours)
@@ -7,8 +8,10 @@ export const formatHours = (hours: number) => (hours === 1 ? '1 hour' : `${hours
 export const formatWeeks = (weeks: number) => (weeks === 1 ? '1 week' : `${weeks} weeks`)
 
 // shortcut: keyword matching misreads notes like "no exams", replace when a real API can read them
-export const matchScenario = (note: string, scenarios: Scenario[]) =>
-  scenarios.find((scenario) => scenario.keywords.test(note))
+export const matchScenario = (note: string, scenarios: Scenario[]) => {
+  const fixedNote = fixSpelling(note)
+  return scenarios.find((scenario) => scenario.keywords.test(fixedNote))
+}
 
 type UpdateInput = {
   plan: PlanItem[]
