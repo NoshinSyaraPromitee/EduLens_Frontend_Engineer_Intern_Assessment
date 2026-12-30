@@ -1,4 +1,4 @@
-import type { Progress, Student } from './types.ts'
+import type { Progress, Student } from '../domain/types.ts'
 
 const STORAGE_KEY = 'edulens-progress-v3'
 

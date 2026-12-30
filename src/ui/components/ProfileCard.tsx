@@ -1,5 +1,5 @@
-import { formatHours } from '../planner.ts'
-import type { Student } from '../types.ts'
+import { formatHours } from '../../domain/planner.ts'
+import type { Student } from '../../domain/types.ts'
 
 type Props = {
   student: Student

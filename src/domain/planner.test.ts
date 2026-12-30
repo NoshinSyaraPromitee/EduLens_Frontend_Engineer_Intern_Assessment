@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { students } from './data.ts'
+import { students } from '../data/students.ts'
 import { matchScenario, updatePlan } from './planner.ts'
-import { startingProgress } from './progress.ts'
+import { startingProgress } from '../data/progress.ts'
 import type { PlanItem } from './types.ts'
 
 const [noshin, mahriz] = students

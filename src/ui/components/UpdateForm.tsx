@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
-import { HOUR_OPTIONS, MAX_HOURS } from '../data.ts'
-import { matchScenario } from '../planner.ts'
-import type { Scenario } from '../types.ts'
+import { HOUR_OPTIONS, MAX_HOURS } from '../../data/students.ts'
+import { matchScenario } from '../../domain/planner.ts'
+import type { Scenario } from '../../domain/types.ts'
 import OptionRadio from './OptionRadio.tsx'
 
 type Props = {

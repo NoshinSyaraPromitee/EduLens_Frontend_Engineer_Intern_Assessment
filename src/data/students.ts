@@ -1,4 +1,4 @@
-import type { Student } from './types.ts'
+import type { Student } from '../domain/types.ts'
 
 export const HOUR_OPTIONS = [4, 8, 12]
 export const MAX_HOURS = 100

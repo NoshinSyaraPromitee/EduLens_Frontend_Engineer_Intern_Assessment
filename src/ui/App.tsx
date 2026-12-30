@@ -3,10 +3,10 @@ import OptionRadio from './components/OptionRadio.tsx'
 import ProfileCard from './components/ProfileCard.tsx'
 import StepCard from './components/StepCard.tsx'
 import UpdateForm from './components/UpdateForm.tsx'
-import { students } from './data.ts'
-import { formatHours, updatePlan } from './planner.ts'
-import { loadProgress, saveProgress, startingProgress } from './progress.ts'
-import type { Progress, Scenario } from './types.ts'
+import { students } from '../data/students.ts'
+import { formatHours, updatePlan } from '../domain/planner.ts'
+import { loadProgress, saveProgress, startingProgress } from '../data/progress.ts'
+import type { Progress, Scenario } from '../domain/types.ts'
 
 const FAKE_DELAY_MS = 800
 

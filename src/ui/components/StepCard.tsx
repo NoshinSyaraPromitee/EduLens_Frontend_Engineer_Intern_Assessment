@@ -1,5 +1,5 @@
-import { formatWeeks, weeksFor } from '../planner.ts'
-import type { Change, PlanItem } from '../types.ts'
+import { formatWeeks, weeksFor } from '../../domain/planner.ts'
+import type { Change, PlanItem } from '../../domain/types.ts'
 
 type Props = {
   item: PlanItem
