@@ -1,7 +1,10 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/roboto';
+@import '@fontsource-variable/lora';
 
 @theme {
-  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-sans: 'Roboto Variable', system-ui, sans-serif;
+  --font-serif: 'Lora Variable', Georgia, serif;
   --color-land: #e9efec;
   --color-ink: #17262b;
   --color-muted: #52646a;
@@ -22,6 +25,12 @@
 
 body {
   @apply bg-land font-sans text-ink;
+}
+
+h1,
+h2,
+h3 {
+  @apply font-serif;
 }
 
 :focus-visible {
