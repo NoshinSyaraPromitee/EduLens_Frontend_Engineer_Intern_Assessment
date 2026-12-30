@@ -1,3 +1,4 @@
+import { formatHours } from '../planner.ts'
 import type { Student } from '../types.ts'
 
 type Props = {
@@ -10,7 +11,7 @@ export default function ProfileCard({ student, interests, weeklyHours }: Props) 
   const rows = [
     { label: 'Skills', value: student.skills.join(', ') },
     { label: 'Interests', value: interests.join(', ') },
-    { label: 'Study time', value: `${weeklyHours} hours a week` },
+    { label: 'Study time', value: `${formatHours(weeklyHours)} a week` },
   ]
 
   return (

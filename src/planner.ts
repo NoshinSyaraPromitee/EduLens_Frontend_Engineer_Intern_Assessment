@@ -2,6 +2,8 @@ import type { PlanItem, Scenario, Step } from './types.ts'
 
 export const weeksFor = (step: Step, weeklyHours: number) => Math.ceil(step.hours / weeklyHours)
 
+export const formatHours = (hours: number) => (hours === 1 ? '1 hour' : `${hours} hours`)
+
 export const formatWeeks = (weeks: number) => (weeks === 1 ? '1 week' : `${weeks} weeks`)
 
 // shortcut: keyword matching misreads notes like "no exams", replace when a real API can read them
@@ -23,7 +25,7 @@ export function updatePlan({ plan, pinnedIds, scenario, oldHours, newHours }: Up
     const previousWeeks = weeksFor(step, oldHours)
     const weeks = weeksFor(step, newHours)
     if (weeks !== previousWeeks) {
-      const reason = `With ${newHours} hours a week, this takes ${formatWeeks(weeks)}, not ${formatWeeks(previousWeeks)}.`
+      const reason = `With ${formatHours(newHours)} a week, this takes ${formatWeeks(weeks)}, not ${formatWeeks(previousWeeks)}.`
       return { step, change: { kind: 'retimed', previousWeeks, reason } }
     }
     const reason = isPinned(step) ? '' : 'This step is still good for you.'

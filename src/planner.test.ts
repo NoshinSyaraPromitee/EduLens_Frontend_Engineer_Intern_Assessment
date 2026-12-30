@@ -5,9 +5,9 @@ import { matchScenario, updatePlan } from './planner.ts'
 import { startingProgress } from './progress.ts'
 import type { PlanItem } from './types.ts'
 
-const [nadia] = students
-const [robotics, exams, rejection] = nadia.scenarios
-const { plan } = startingProgress(nadia)
+const [noshin] = students
+const [robotics, exams, rejection] = noshin.scenarios
+const { plan } = startingProgress(noshin)
 const base = { plan, pinnedIds: [], oldHours: 12, newHours: 12 }
 const ids = (items: PlanItem[]) => items.map((item) => item.step.id)
 
@@ -47,7 +47,7 @@ test('fewer hours make steps take longer', () => {
 })
 
 test('notes match whole words', () => {
-  assert.equal(matchScenario('My EXAMS are close', nadia.scenarios), exams)
-  assert.equal(matchScenario('I got rejected', nadia.scenarios), rejection)
-  assert.equal(matchScenario('for example, nothing', nadia.scenarios), undefined)
+  assert.equal(matchScenario('My EXAMS are close', noshin.scenarios), exams)
+  assert.equal(matchScenario('I got rejected', noshin.scenarios), rejection)
+  assert.equal(matchScenario('for example, nothing', noshin.scenarios), undefined)
 })

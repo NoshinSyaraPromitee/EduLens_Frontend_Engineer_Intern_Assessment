@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { HOUR_OPTIONS } from '../data.ts'
+import { HOUR_OPTIONS, MAX_HOURS } from '../data.ts'
 import { matchScenario } from '../planner.ts'
 import type { Scenario } from '../types.ts'
 import OptionRadio from './OptionRadio.tsx'
@@ -16,12 +16,14 @@ const listTopics = new Intl.ListFormat('en', { type: 'disjunction' })
 export default function UpdateForm({ scenarios, weeklyHours, isUpdating, onUpdate }: Props) {
   const [scenarioId, setScenarioId] = useState('')
   const [note, setNote] = useState('')
-  const [hours, setHours] = useState(weeklyHours)
+  const [hoursText, setHoursText] = useState(String(weeklyHours))
+  const [isCustom, setIsCustom] = useState(!HOUR_OPTIONS.includes(weeklyHours))
   const [error, setError] = useState('')
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault()
     const trimmedNote = note.trim()
+    const hours = Number(hoursText)
     const scenario = trimmedNote
       ? matchScenario(trimmedNote, scenarios)
       : scenarios.find(({ id }) => id === scenarioId)
@@ -29,6 +31,10 @@ export default function UpdateForm({ scenarios, weeklyHours, isUpdating, onUpdat
     if (trimmedNote && !scenario) {
       const topics = listTopics.format(scenarios.map(({ topic }) => topic))
       setError(`We did not understand your note. Try writing about ${topics}.`)
+      return
+    }
+    if (!Number.isInteger(hours) || hours < 1 || hours > MAX_HOURS) {
+      setError(`Please type whole study hours from 1 to ${MAX_HOURS}.`)
       return
     }
     if (!scenario && hours === weeklyHours) {
@@ -79,24 +85,39 @@ export default function UpdateForm({ scenarios, weeklyHours, isUpdating, onUpdat
           />
         </label>
 
-        <div role="radiogroup" aria-labelledby="hours-label">
+        <div role="group" aria-labelledby="hours-label">
           <p id="hours-label" className="text-sm font-semibold">
             Study hours a week
           </p>
-          <div className="mt-2 grid grid-cols-4 gap-2 text-center">
+          <div className="mt-2 grid grid-cols-[1fr_1fr_1fr_1.6fr] gap-2 text-center">
             {HOUR_OPTIONS.map((option) => (
               <OptionRadio
                 key={option}
                 name="hours"
-                checked={hours === option}
+                checked={!isCustom && hoursText === String(option)}
                 onSelect={() => {
-                  setHours(option)
+                  setHoursText(String(option))
+                  setIsCustom(false)
                   setError('')
                 }}
               >
                 {option}
               </OptionRadio>
             ))}
+            <input
+              type="text"
+              inputMode="numeric"
+              maxLength={3}
+              aria-label="Custom study hours"
+              placeholder="Custom"
+              value={isCustom ? hoursText : ''}
+              onChange={(event) => {
+                setHoursText(event.target.value)
+                setIsCustom(true)
+                setError('')
+              }}
+              className={`min-w-0 rounded-lg border px-2 text-center text-base font-semibold placeholder:text-sm placeholder:text-ink ${isCustom ? 'border-route bg-route-soft text-route' : 'border-line'}`}
+            />
           </div>
         </div>
 

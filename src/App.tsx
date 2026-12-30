@@ -4,7 +4,7 @@ import ProfileCard from './components/ProfileCard.tsx'
 import StepCard from './components/StepCard.tsx'
 import UpdateForm from './components/UpdateForm.tsx'
 import { students } from './data.ts'
-import { updatePlan } from './planner.ts'
+import { formatHours, updatePlan } from './planner.ts'
 import { loadProgress, saveProgress, startingProgress } from './progress.ts'
 import type { Progress, Scenario } from './types.ts'
 
@@ -40,7 +40,7 @@ export default function App() {
     })
     const causes = [
       ...(scenario ? [`"${scenario.label}"`] : []),
-      ...(hours !== weeklyHours ? [`${hours} study hours a week`] : []),
+      ...(hours !== weeklyHours ? [`${formatHours(hours)} of study a week`] : []),
     ]
     const skipped = leftOut.map(({ title }) => `"${title}"`).join(' and ')
     const newInterest = scenario?.newInterest

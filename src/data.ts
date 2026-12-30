@@ -1,10 +1,11 @@
 import type { Student } from './types.ts'
 
-export const HOUR_OPTIONS = [4, 8, 12, 20]
+export const HOUR_OPTIONS = [4, 8, 12]
+export const MAX_HOURS = 100
 
-const nadia: Student = {
-  id: 'nadia',
-  name: 'Nadia Rahman',
+const noshin: Student = {
+  id: 'noshin',
+  name: 'Noshin Syara',
   summary: '2nd-year CSE student',
   goal: 'Get my first frontend internship',
   skills: ['Python', 'HTML and CSS', 'Basic JavaScript'],
@@ -99,9 +100,9 @@ const nadia: Student = {
   ],
 }
 
-const arif: Student = {
-  id: 'arif',
-  name: 'Arif Hasan',
+const mahriz: Student = {
+  id: 'mahriz',
+  name: 'Mahriz Hossain',
   summary: 'HSC science student',
   goal: 'Get into an engineering university',
   skills: ['Algebra', 'Mechanics', 'Problem solving'],
@@ -186,4 +187,4 @@ const arif: Student = {
   ],
 }
 
-export const students = [nadia, arif]
+export const students = [noshin, mahriz]
