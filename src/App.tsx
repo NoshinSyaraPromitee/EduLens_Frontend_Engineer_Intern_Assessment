@@ -103,25 +103,23 @@ export default function App() {
           <h2 id="plan-heading" ref={planHeading} tabIndex={-1} className="scroll-mt-6 text-xl font-bold outline-none">
             Your next 3 steps
           </h2>
-          {savedProgress && (
-            <button
-              type="button"
-              disabled={isUpdating}
-              onClick={startOver}
-              aria-label="Start over"
-              title="Start over"
-              className="group grid size-10 shrink-0 cursor-pointer place-items-center rounded-lg text-route hover:bg-route-soft disabled:cursor-wait disabled:opacity-60"
+          <button
+            type="button"
+            disabled={!savedProgress || isUpdating}
+            onClick={startOver}
+            aria-label="Start over"
+            title="Start over"
+            className="group grid size-10 shrink-0 cursor-pointer place-items-center rounded-lg text-route transition-colors enabled:hover:bg-hover enabled:hover:text-white disabled:cursor-default disabled:text-line"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              className="size-6 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round] motion-safe:group-enabled:animate-undo motion-safe:transition-[rotate] motion-safe:duration-500 motion-safe:group-enabled:group-hover:-rotate-360"
             >
-              <svg
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-                className="size-6 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round] motion-safe:animate-undo motion-safe:transition-[rotate] motion-safe:duration-500 motion-safe:group-hover:-rotate-360"
-              >
-                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-                <path d="M3 3v5h5" />
-              </svg>
-            </button>
-          )}
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+          </button>
         </div>
         <p role="status" className="mt-1 mb-7 text-muted">
           {isUpdating ? 'Making your new plan...' : summary}

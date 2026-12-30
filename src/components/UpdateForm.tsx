@@ -100,7 +100,7 @@ export default function UpdateForm({ scenarios, weeklyHours, isUpdating, onUpdat
           </div>
         </div>
 
-        <button className="w-full cursor-pointer rounded-lg bg-route px-4 py-3 font-semibold text-white hover:brightness-90 disabled:cursor-wait">
+        <button className="w-full cursor-pointer rounded-lg bg-route px-4 py-3 font-semibold text-white transition-colors enabled:hover:bg-hover disabled:cursor-wait">
           {isUpdating ? 'Changing your plan...' : 'Change my plan'}
         </button>
       </fieldset>

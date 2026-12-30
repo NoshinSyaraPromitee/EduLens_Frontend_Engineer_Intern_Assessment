@@ -42,7 +42,7 @@ export default function StepCard({ item, position, weeklyHours, isPinned, disabl
           aria-pressed={isPinned}
           disabled={disabled}
           onClick={onTogglePin}
-          className="min-h-10 shrink-0 cursor-pointer rounded-lg border border-line px-3 text-sm font-semibold hover:border-route aria-pressed:border-route aria-pressed:bg-route aria-pressed:text-white disabled:cursor-wait"
+          className="min-h-10 shrink-0 cursor-pointer rounded-lg border border-line px-3 text-sm font-semibold transition-colors enabled:hover:not-aria-pressed:border-hover enabled:hover:not-aria-pressed:bg-hover enabled:hover:not-aria-pressed:text-white aria-pressed:border-route aria-pressed:bg-route aria-pressed:text-white disabled:cursor-wait"
         >
           {isPinned ? 'Keeping' : 'Keep'}
           <span className="sr-only"> {step.title}</span>

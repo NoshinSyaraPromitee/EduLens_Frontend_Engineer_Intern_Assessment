@@ -10,6 +10,7 @@
   --color-route-soft: #e6eefc;
   --color-detour: #9a4a00;
   --color-detour-soft: #fdeed9;
+  --color-hover: #7788b6;
   --animate-undo: undo 0.6s ease-out;
 
   @keyframes undo {
